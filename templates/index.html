@@ -1,0 +1,32 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Price Predictor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800">
+    <div class="max-w-lg mx-auto mt-12 p-8 bg-white shadow-md rounded-lg">
+        <h1 class="text-3xl font-bold text-center mb-6">📈 Stock Price Predictor</h1>
+
+        <form method="POST" class="mb-6">
+            <label for="ticker" class="block text-sm font-semibold mb-2">Enter Stock Ticker (e.g. AAPL):</label>
+            <input type="text" name="ticker" id="ticker" placeholder="AAPL" required
+                   class="w-full px-4 py-2 border border-gray-300 rounded mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button type="submit"
+                    class="w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+                Predict Price
+            </button>
+        </form>
+
+        {% if prediction %}
+        <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded">
+            <p class="font-semibold">📌 Ticker: <span class="font-bold">{{ ticker }}</span></p>
+            <p>📈 Predicted Price (30 days ahead): <span class="font-bold">${{ prediction }}</span></p>
+            <p>📊 Model Accuracy (R² Score): <span class="font-bold">{{ accuracy }}</span></p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
